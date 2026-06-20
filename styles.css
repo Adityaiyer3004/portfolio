@@ -1,0 +1,882 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+/* ----------------------------------------------------
+   DESIGN SYSTEM & VARIABLES
+   ---------------------------------------------------- */
+:root {
+    --bg: #05060b;
+    --bg2: #0b0d15;
+    --fg: #eef1f7;
+    --dim: #717892;
+    --line: #191c28;
+    
+    /* Vibrant Glow Accents */
+    --cyan: #46f3da;
+    --violet: #9a8bff;
+    --lime: #cdf24e;
+    --pink: #ff6ec7;
+}
+
+/* ----------------------------------------------------
+   BASE STYLES & RESET
+   ---------------------------------------------------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    cursor: none; /* Hide default cursor to use custom interactive cursor */
+}
+
+::selection {
+    background: var(--cyan);
+    color: var(--bg);
+}
+
+.wrap {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 5vw, 56px);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom classes for inline styles that were removed */
+.brand-brackets {
+    color: var(--dim);
+    font-weight: 400;
+}
+
+.status-open {
+    color: var(--lime);
+}
+
+.boot-contact {
+    color: var(--cyan);
+    margin-bottom: 24px;
+    min-height: auto;
+}
+
+/* ----------------------------------------------------
+   CUSTOM INTERACTIVE CURSOR
+   ---------------------------------------------------- */
+.cur, .curdot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    pointer-events: none;
+    border-radius: 50%;
+    mix-blend-mode: difference;
+}
+
+.cur {
+    width: 38px;
+    height: 38px;
+    border: 1.5px solid #fff;
+    margin: -19px 0 0 -19px;
+    transition: width .25s, height .25s, margin .25s, background .25s;
+}
+
+.curdot {
+    width: 5px;
+    height: 5px;
+    background: #fff;
+    margin: -2.5px 0 0 -2.5px;
+}
+
+.cur.big {
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+    background: rgba(255, 255, 255, .12);
+}
+
+@media (max-width: 760px), (pointer: coarse) {
+    .cur, .curdot {
+        display: none;
+    }
+    body {
+        cursor: auto;
+    }
+}
+
+/* ----------------------------------------------------
+   WEBGL CANVAS BACKGROUND & VEIL
+   ---------------------------------------------------- */
+#webgl {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.veil {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 40%, rgba(5, 6, 11, .4) 70%, var(--bg) 92%);
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+}
+
+/* ----------------------------------------------------
+   INITIALIZATION CURTAIN
+   ---------------------------------------------------- */
+.curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 18px;
+    transition: opacity .8s ease, visibility .8s;
+}
+
+.curtain.gone {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.curtain .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--cyan);
+    letter-spacing: .1em;
+}
+
+.curtain .barbg {
+    width: 220px;
+    height: 2px;
+    background: var(--line);
+    overflow: hidden;
+    border-radius: 2px;
+}
+
+.curtain .bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--cyan), var(--violet));
+    animation: load 1.5s ease forwards;
+}
+
+@keyframes load {
+    to {
+        width: 100%;
+    }
+}
+
+/* ----------------------------------------------------
+   HEADER / NAVIGATION
+   ---------------------------------------------------- */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: .02em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 12px var(--lime);
+    animation: blink 2.4s infinite;
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: .3;
+    }
+}
+
+.navlinks {
+    display: flex;
+    gap: 26px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--dim);
+}
+
+.navlinks a {
+    position: relative;
+    transition: color .25s;
+}
+
+.navlinks a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 1px;
+    background: var(--cyan);
+    transition: width .3s;
+}
+.navlinks a:hover {
+    color: var(--cyan);
+}
+
+
+.navlinks a[href="#contact"] {
+    position: relative;
+    left: -12px;
+}
+
+.navlinks a:hover::after {
+    width: 100%;
+}
+
+@media (max-width: 640px) {
+    .navlinks {
+        display: none;
+    }
+}
+
+/* ----------------------------------------------------
+   HERO SECTION
+   ---------------------------------------------------- */
+.hero {
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 0;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+@media (max-width: 900px) {
+    .hero-grid {
+        gap: 36px;
+    }
+}
+
+/* Profile card styles removed - moved to header avatar */
+
+.boot {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--cyan);
+    margin-bottom: 30px;
+    min-height: 60px;
+}
+
+.cursorblink {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    background: var(--cyan);
+    margin-left: 2px;
+    vertical-align: middle;
+    animation: blink 1s steps(2) infinite;
+}
+
+h1 {
+    font-size: clamp(42px, 8.5vw, 94px);
+    font-weight: 700;
+    line-height: .95;
+    letter-spacing: -.035em;
+    margin-bottom: 30px;
+    max-width: 15ch;
+}
+
+h1 .ln {
+    display: block;
+    overflow: hidden;
+}
+
+h1 .ln span {
+    display: inline-block;
+    transform: translateY(110%);
+    animation: rise .9s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+h1 .ln:nth-child(2) span {
+    animation-delay: .12s;
+}
+
+h1 .ln:nth-child(3) span {
+    animation-delay: .24s;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(0);
+    }
+}
+
+h1 .g {
+    background: linear-gradient(110deg, var(--cyan), var(--violet) 50%, var(--pink));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 6s linear infinite;
+}
+
+@keyframes shimmer {
+    to {
+        background-position: 200% center;
+    }
+}
+
+.sub {
+    font-size: clamp(16px, 2.2vw, 20px);
+    color: #aeb5c8;
+    max-width: 54ch;
+    line-height: 1.6;
+    opacity: 0;
+    animation: fadeup .8s ease .5s forwards;
+    display: flex;
+    align-items: flex-start;
+}
+
+@keyframes fadeup {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.sub b {
+    color: var(--fg);
+    font-weight: 600;
+}
+
+.herometa {
+    display: flex;
+    gap: 28px;
+    margin-top: 40px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--dim);
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeup .8s ease .7s forwards;
+}
+
+.herometa b {
+    color: var(--lime);
+    font-weight: 500;
+}
+
+/* ----------------------------------------------------
+   METRICS SECTION
+   ---------------------------------------------------- */
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    margin: 0 0 clamp(50px, 8vw, 90px);
+    backdrop-filter: blur(10px);
+}
+
+.metric {
+    background: rgba(11, 13, 21, .7);
+    padding: 30px 22px;
+    transition: background .35s;
+    position: relative;
+}
+
+.metric::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 2px;
+    width: 0;
+    background: linear-gradient(90deg, var(--cyan), var(--violet));
+    transition: width .5s;
+}
+
+.metric:hover {
+    background: rgba(17, 20, 31, .9);
+}
+
+.metric:hover::after {
+    width: 100%;
+}
+
+.metric .n {
+    font-size: clamp(30px, 4.4vw, 48px);
+    font-weight: 700;
+    letter-spacing: -.02em;
+    font-family: 'JetBrains Mono', monospace;
+    line-height: 1;
+    background: linear-gradient(180deg, var(--fg), var(--cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.metric .l {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--dim);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+    .metrics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ----------------------------------------------------
+   GENERAL SECTIONS
+   ---------------------------------------------------- */
+.section {
+    padding: clamp(50px, 8vw, 100px) 0;
+    border-top: 1px solid var(--line);
+    position: relative;
+}
+
+.sec-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 50px;
+}
+
+.sec-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+    border-radius: 20px;
+    padding: 5px 13px;
+    letter-spacing: .04em;
+}
+
+.sec-title {
+    font-size: clamp(24px, 4vw, 40px);
+    font-weight: 600;
+    letter-spacing: -.02em;
+}
+
+.sec-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--line), transparent);
+}
+
+/* ----------------------------------------------------
+   CARDS GRID & CARDS
+   ---------------------------------------------------- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+@media (max-width: 760px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.card-link:hover {
+    text-decoration: none;
+}
+
+.inline-avatar {
+    flex-shrink: 0;
+    width: 120px;
+    height: 120px;
+    border-radius: 12px;
+    margin-right: 20px;
+    margin-bottom: 8px;
+    margin-top: 6px;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    transition: border-color .35s, transform .35s, box-shadow .35s;
+    background: var(--bg2);
+}
+
+.inline-avatar:hover {
+    border-color: var(--cyan);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -5px rgba(70, 243, 218, .2);
+}
+
+.card {
+    background: linear-gradient(160deg, rgba(11, 13, 21, .85), rgba(9, 11, 18, .85));
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(6px);
+    transition: border-color .35s, transform .35s, box-shadow .35s;
+}
+
+.card .sheen {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity .4s;
+    pointer-events: none;
+    background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(70, 243, 218, .12), transparent 50%);
+}
+
+.card:hover {
+    border-color: #323a52;
+    transform: translateY(-4px);
+    box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .8);
+}
+
+.card:hover .sheen {
+    opacity: 1;
+}
+
+.card .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--violet);
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    margin-bottom: 16px;
+    display: block;
+}
+
+.card h3 {
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+}
+
+.card p {
+    font-size: 14.5px;
+    color: #9aa2b6;
+    line-height: 1.6;
+    margin-bottom: 18px;
+    position: relative;
+}
+
+.card .impact {
+    color: var(--lime);
+    font-weight: 500;
+}
+
+.stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    position: relative;
+}
+
+.stack span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--dim);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 4px 9px;
+    background: rgba(5, 6, 11, .6);
+    transition: all .2s;
+}
+
+.card:hover .stack span {
+    border-color: #2a3147;
+    color: #aab2c6;
+}
+
+.card.live h3::after {
+    content: '● LIVE';
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--lime);
+    vertical-align: super;
+    margin-left: 8px;
+    letter-spacing: .1em;
+    animation: blink 2s infinite;
+}
+
+/* ----------------------------------------------------
+   TRACK RECORD (EXPERIENCE)
+   ---------------------------------------------------- */
+.xp {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 26px;
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+}
+
+.xp:first-child {
+    border-top: none;
+}
+
+.xp-when {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--cyan);
+}
+
+.xp h4 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.xp .role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--violet);
+    margin-bottom: 10px;
+}
+
+.xp p {
+    font-size: 14.5px;
+    color: #9aa2b6;
+    max-width: 62ch;
+    line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+    .xp {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+}
+
+/* ----------------------------------------------------
+   CONTACT SECTION
+   ---------------------------------------------------- */
+.close {
+    padding: clamp(60px, 10vw, 130px) 0;
+    text-align: center;
+    border-top: 1px solid var(--line);
+}
+
+.close h2 {
+    font-size: clamp(32px, 6vw, 62px);
+    font-weight: 700;
+    letter-spacing: -.03em;
+    margin-bottom: 22px;
+}
+
+.close h2 .g {
+    background: linear-gradient(110deg, var(--cyan), var(--violet) 50%, var(--pink));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 6s linear infinite;
+}
+
+.close p {
+    color: #9aa2b6;
+    max-width: 54ch;
+    margin: 0 auto 36px;
+    font-size: 16px;
+}
+
+.btns {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    padding: 15px 28px;
+    border-radius: 10px;
+    letter-spacing: .03em;
+    transition: all .25s;
+    border: 1px solid var(--line);
+    position: relative;
+    will-change: transform;
+}
+
+.btn.p {
+    background: var(--cyan);
+    color: var(--bg);
+    border-color: var(--cyan);
+    font-weight: 700;
+}
+
+.btn.p:hover {
+    box-shadow: 0 0 30px rgba(70, 243, 218, .5);
+}
+
+.btn.g:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+/* ----------------------------------------------------
+   FOOTER
+   ---------------------------------------------------- */
+footer {
+    border-top: 1px solid var(--line);
+    padding: 26px 0;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--dim);
+}
+
+/* ----------------------------------------------------
+   TECHNICAL SKILLS GRID
+   ---------------------------------------------------- */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 760px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.skills-cat {
+    background: rgba(11, 13, 21, .5);
+    border: 1px solid var(--line);
+    padding: 24px;
+    border-radius: 12px;
+    transition: border-color .3s, background .3s;
+}
+
+.skills-cat:hover {
+    border-color: #323a52;
+    background: rgba(17, 20, 31, .6);
+}
+
+.skills-cat-title {
+    font-size: 12px;
+    color: var(--cyan);
+    letter-spacing: .08em;
+    margin-bottom: 16px;
+    font-weight: 700;
+}
+
+.skills-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skills-tags span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #aeb5c8;
+    background: rgba(25, 28, 40, .6);
+    border: 1px solid var(--line);
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: all .25s;
+}
+
+.skills-cat:hover .skills-tags span {
+    border-color: #2a3147;
+    color: var(--fg);
+}
+
+/* ----------------------------------------------------
+   SCROLL REVEAL & REDUCED MOTION
+   ---------------------------------------------------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity .7s cubic-bezier(.16, 1, .3, 1), transform .7s cubic-bezier(.16, 1, .3, 1);
+}
+
+.reveal.in {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+    #webgl {
+        opacity: .3;
+    }
+    h1 .ln span {
+        transform: none;
+    }
+    .sub, .herometa {
+        opacity: 1;
+    }
+}

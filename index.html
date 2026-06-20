@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aditya Iyer | Data Scientist</title>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Initialization / Loading Curtain -->
+    <div class="curtain" id="curtain">
+        <div class="lbl mono">INITIALIZING NEURAL MESH</div>
+        <div class="barbg"><div class="bar"></div></div>
+    </div>
+
+    <!-- Interactive Custom Cursor -->
+    <div class="cur" id="cur"></div>
+    <div class="curdot" id="curdot"></div>
+
+    <!-- WebGL Particle Distorting Background -->
+    <canvas id="webgl"></canvas>
+    <div class="veil"></div>
+
+    <!-- Primary Layout Content -->
+    <div class="content">
+        <div class="wrap">
+            
+            <!-- Header Navigation -->
+            <nav class="nav">
+                <div class="brand">
+                    <span class="dot"></span>aditya.iyer<span class="brand-brackets mono">()</span>
+                </div>
+                <div class="navlinks">
+                    <a href="#work" data-h>/work</a>
+                    <a href="#building" data-h>/building</a>
+                    <a href="#skills" data-h>/skills</a>
+                    <a href="#experience" data-h>/experience</a>
+                    <a href="#contact" data-h>/contact</a>
+                </div>
+            </nav>
+
+            <!-- Hero Section -->
+            <header class="hero">
+                <div class="boot" id="boot"></div>
+                <h1>
+                    <span class="ln"><span>ML solutions that</span></span>
+                    <span class="ln"><span class="g">ship to production</span></span>
+                    <span class="ln"><span>and drive revenue.</span></span>
+                </h1>
+                <p class="sub">
+                    <img src="aditya.jpg" alt="Aditya Iyer" class="inline-avatar" data-h>
+                    <span><b>Data Scientist</b> with 3+ years delivering production ML solutions across financial services, insurance, and marketing. Fraud engines, real-time forecasting, agentic RAG built to run, measured by metrics that matter.</span>
+                </p>
+                <div class="herometa">
+                    <span><b>3+</b> yrs production ML</span>
+                    <span><b>GCP</b> · <b>AWS</b> · <b>Azure</b></span>
+                    <span><b>London</b>, UK</span>
+                    <span class="status-open">● open to work</span>
+                </div>
+            </header>
+
+            <!-- Performance Metrics Section -->
+            <section class="metrics reveal">
+                <div class="metric">
+                    <div class="n" data-target="10" data-prefix="£" data-suffix="K+">£0</div>
+                    <div class="l">Monthly revenue uplift</div>
+                </div>
+                <div class="metric">
+                    <div class="n" data-target="52" data-prefix="£" data-suffix="K+">£0</div>
+                    <div class="l">Fraud losses prevented</div>
+                </div>
+                <div class="metric">
+                    <div class="n" data-target="50" data-suffix="K+">0</div>
+                    <div class="l">Users @ sub-500ms predictions</div>
+                </div>
+                <div class="metric">
+                    <div class="n" data-target="12" data-suffix="K+">0</div>
+                    <div class="l">Claims scored / month</div>
+                </div>
+            </section>
+
+            <!-- Section 1: Work / Production Systems -->
+            <section class="section" id="work">
+                <div class="sec-head">
+                    <span class="sec-tag">01 / work</span>
+                    <h2 class="sec-title">Production systems</h2>
+                    <span class="sec-line"></span>
+                </div>
+                <div class="grid">
+                    <a href="https://github.com/Adityaiyer3004/Time-Series-Forecasting-of-Apple-Stock-using-LSTM" target="_blank" rel="noopener" class="card-link">
+                        <article class="card reveal">
+                            <div class="sheen"></div>
+                            <span class="tag">Fintech · Jarvis Invest · Contract</span>
+                            <h3>Causal Inference &amp; Forecasting</h3>
+                            <p>Executed A/B tests on LLM insights driving <span class="impact">£10K+ monthly revenue uplift across 8K+ users</span>. Built time-series forecasting models (XGBoost, LSTM) processing 75GB+ daily market data for <span class="impact">50K+ live users at sub-500ms</span>.</p>
+                            <div class="stack">
+                                <span>Python</span>
+                                <span>XGBoost</span>
+                                <span>Azure ML</span>
+                                <span>PySpark</span>
+                                <span>Databricks</span>
+                                <span>MLflow</span>
+                            </div>
+                        </article>
+                    </a>
+                    <a href="https://github.com/Adityaiyer3004" target="_blank" rel="noopener" class="card-link">
+                        <article class="card reveal">
+                            <div class="sheen"></div>
+                            <span class="tag">Insurance · PNB Metlife · Contract</span>
+                            <h3>Insurance Fraud Detection</h3>
+                            <p>Supervised fraud-scoring pipeline (XGBoost, Random Forest) on AWS SageMaker end-to-end, processing <span class="impact">12K+ monthly claims</span>. Optimized detection thresholds to reduce the false-positive rate to <span class="impact">20%</span>, saving <span class="impact">£30K+ quarterly</span>.</p>
+                            <div class="stack">
+                                <span>AWS SageMaker</span>
+                                <span>XGBoost</span>
+                                <span>Random Forest</span>
+                                <span>MLflow</span>
+                                <span>Docker</span>
+                                <span>QuickSight</span>
+                            </div>
+                        </article>
+                    </a>
+                    <a href="https://github.com/Adityaiyer3004" target="_blank" rel="noopener" class="card-link">
+                        <article class="card reveal">
+                            <div class="sheen"></div>
+                            <span class="tag">NLP &amp; GenAI · Vidos Solutions · Lead</span>
+                            <h3>Agentic Contract Processing</h3>
+                            <p>Designed and deployed an end-to-end agentic RAG pipeline processing 150+ procurement contracts. Automated clause extraction and classification, reducing manual review time from <span class="impact">30 to 12 minutes per contract</span> (45+ hours saved).</p>
+                            <div class="stack">
+                                <span>Python</span>
+                                <span>LangChain</span>
+                                <span>Agentic RAG</span>
+                                <span>NLP</span>
+                                <span>ISO 42001</span>
+                            </div>
+                        </article>
+                    </a>
+                    <a href="https://github.com/Adityaiyer3004/Adityaiyer3004-AI-Credit-Card-Fraud-Detection" target="_blank" rel="noopener" class="card-link">
+                        <article class="card reveal">
+                            <div class="sheen"></div>
+                            <span class="tag">Fraud · CRR BIZ Solutions · Contract</span>
+                            <h3>Transaction Anomaly Detection</h3>
+                            <p>Built a production fraud pipeline scoring 3K+ weekly transactions on AWS. Integrated unsupervised Hugging Face Transformers, improving precision by 28% and preventing <span class="impact">£22K+ monthly fraud losses</span> while cutting review times <span class="impact">70%</span>.</p>
+                            <div class="stack">
+                                <span>PyTorch</span>
+                                <span>Transformers</span>
+                                <span>Docker</span>
+                                <span>Kubernetes</span>
+                                <span>Spark</span>
+                                <span>AWS</span>
+                            </div>
+                        </article>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Section 2: Building / Live Experiments -->
+            <section class="section" id="building">
+                <div class="sec-head">
+                    <span class="sec-tag">02 / building</span>
+                    <h2 class="sec-title">Live products &amp; projects</h2>
+                    <span class="sec-line"></span>
+                </div>
+                <div class="grid">
+                    <a href="https://github.com/Adityaiyer3004" target="_blank" rel="noopener" class="card-link">
+                        <article class="card live reveal">
+                            <div class="sheen"></div>
+                            <span class="tag">Production · GCP · Founder</span>
+                            <h3>MELA | Ticketing &amp; Forecasting</h3>
+                            <p>Ticketing platform scaled from <span class="impact">25 to 400+ users</span> and <span class="impact">£5K+ revenue</span> in 6 months. Built a Python XGBoost sales forecasting model on BigQuery + Vertex AI, and a Spotify-powered recommendations engine improving conversion by <span class="impact">30%</span>.</p>
+                            <div class="stack">
+                                <span>Python</span>
+                                <span>XGBoost</span>
+                                <span>GCP Vertex AI</span>
+                                <span>BigQuery</span>
+                                <span>Cloud Functions</span>
+                                <span>Spotify API</span>
+                            </div>
+                        </article>
+                    </a>
+                    <a href="https://github.com/Adityaiyer3004/Credit_Risk_Agent" target="_blank" rel="noopener" class="card-link">
+                        <article class="card reveal">
+                            <div class="sheen"></div>
+                            <span class="tag">GenAI · LangChain · FAISS</span>
+                            <h3>SME Credit Risk Agent</h3>
+                            <p>GenAI agent automating corporate credit assessments using Companies House and FCA datasets. Integrated FAISS and OpenAI to deliver <span class="impact">sub-second responses across 12K+ records</span>.</p>
+                            <div class="stack">
+                                <span>OpenAI API</span>
+                                <span>LangChain</span>
+                                <span>FAISS</span>
+                                <span>Vector Search</span>
+                                <span>Python</span>
+                            </div>
+                        </article>
+                    </a>
+                    <a href="https://github.com/Adityaiyer3004/CityFlow" target="_blank" rel="noopener" class="card-link">
+                        <article class="card live reveal">
+                            <div class="sheen"></div>
+                            <span class="tag">GenAI · TfL Live API · Streamlit</span>
+                            <h3>CityFlow Traffic Intelligence</h3>
+                            <p>Real-time London traffic analysis agent using live TfL streams, LangChain, and Groq Llama 3.3 70B. Containerized with Docker Compose for <span class="impact">sub-second insights and zero downtime</span> under peak API load.</p>
+                            <div class="stack">
+                                <span>LangChain</span>
+                                <span>Llama 3.3</span>
+                                <span>FastAPI</span>
+                                <span>Docker Compose</span>
+                                <span>Streamlit</span>
+                            </div>
+                        </article>
+                    </a>
+                    <a href="https://github.com/Adityaiyer3004/AI-Trauma-Care-Prediction" target="_blank" rel="noopener" class="card-link">
+                        <article class="card reveal">
+                            <div class="sheen"></div>
+                            <span class="tag">Data Science · London Air Ambulance</span>
+                            <h3>Emergency Response AI</h3>
+                            <p>Built interpretable trauma prediction models processing 10K+ records. Applied SHAP explainability and class weights for case imbalance, achieving <span class="impact">92% accuracy</span> and reducing response times by <span class="impact">36%</span>.</p>
+                            <div class="stack">
+                                <span>Python</span>
+                                <span>XGBoost</span>
+                                <span>SHAP Explainability</span>
+                                <span>Classification</span>
+                                <span>Research</span>
+                            </div>
+                        </article>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Section 3: Technical Skills -->
+            <section class="section" id="skills">
+                <div class="sec-head">
+                    <span class="sec-tag">03 / skills</span>
+                    <h2 class="sec-title">Technical capabilities</h2>
+                    <span class="sec-line"></span>
+                </div>
+                <div class="skills-grid reveal">
+                    <div class="skills-cat">
+                        <div class="skills-cat-title mono">GENAI &amp; AGENTIC AI</div>
+                        <div class="skills-tags">
+                            <span>LangChain</span>
+                            <span>LangGraph</span>
+                            <span>RAG</span>
+                            <span>OpenAI API</span>
+                            <span>Anthropic/Claude</span>
+                            <span>FAISS</span>
+                            <span>Prompt Engineering</span>
+                        </div>
+                    </div>
+                    <div class="skills-cat">
+                        <div class="skills-cat-title mono">ML &amp; MODELLING</div>
+                        <div class="skills-tags">
+                            <span>XGBoost</span>
+                            <span>Random Forest</span>
+                            <span>LSTM</span>
+                            <span>Transformers</span>
+                            <span>Anomaly Detection</span>
+                            <span>A/B Testing</span>
+                            <span>Statistical Analysis</span>
+                            <span>Time-Series</span>
+                        </div>
+                    </div>
+                    <div class="skills-cat">
+                        <div class="skills-cat-title mono">CLOUD &amp; DEVOPS</div>
+                        <div class="skills-tags">
+                            <span>GCP (BigQuery, Functions, Vertex AI)</span>
+                            <span>AWS (SageMaker, Lambda)</span>
+                            <span>Azure ML</span>
+                            <span>Databricks</span>
+                            <span>Docker</span>
+                            <span>GitHub Actions</span>
+                            <span>MLflow</span>
+                        </div>
+                    </div>
+                    <div class="skills-cat">
+                        <div class="skills-cat-title mono">DATA, ANALYTICS &amp; GOVERNANCE</div>
+                        <div class="skills-tags">
+                            <span>Pandas &amp; NumPy</span>
+                            <span>SQL</span>
+                            <span>Spark</span>
+                            <span>Feature Engineering</span>
+                            <span>ISO 42001 (AI Governance)</span>
+                            <span>EU AI Act / GDPR</span>
+                            <span>Power BI / Tableau</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Experience / Track Record -->
+            <section class="section" id="experience">
+                <div class="sec-head">
+                    <span class="sec-tag">04 / experience</span>
+                    <h2 class="sec-title">Track record</h2>
+                    <span class="sec-line"></span>
+                </div>
+                
+                <div class="xp reveal">
+                    <div class="xp-when">2026 - Present</div>
+                    <div>
+                        <h4>Vidos Solutions Ltd</h4>
+                        <div class="role">AI Operations &amp; Enablement Lead</div>
+                        <p>Designed and deployed an NLP-based agentic RAG pipeline in Python extracting clauses from 150+ procurement contracts, reducing manual review times from 30 to 12 minutes. Developed data controls and maintained AI governance frameworks across 19 assets (ISO 42001, EU AI Act, GDPR).</p>
+                    </div>
+                </div>
+
+                <div class="xp reveal">
+                    <div class="xp-when">2025</div>
+                    <div>
+                        <h4>Jarvis Invest</h4>
+                        <div class="role">Data Scientist (Contract)</div>
+                        <p>Executed causal inference A/B tests delivering £10K+ monthly revenue uplift. Developed PySpark pipelines on 75GB+ daily market data, deploying live XGBoost/LSTM time-series models for 50K+ active users under sub-500ms latency. Configured MLflow drift detection and automated model retraining.</p>
+                    </div>
+                </div>
+
+                <div class="xp reveal">
+                    <div class="xp-when">2024</div>
+                    <div>
+                        <h4>David Game College</h4>
+                        <div class="role">Python and AI Programming Lecturer (Contract)</div>
+                        <p>Mentored 70+ international students in SQL, Python, and predictive modeling, leading to 90% project completion and 80%+ progression to major AI/Data MSc programs in the UK.</p>
+                    </div>
+                </div>
+
+                <div class="xp reveal">
+                    <div class="xp-when">2023</div>
+                    <div>
+                        <h4>PNB Metlife</h4>
+                        <div class="role">Data Scientist (Contract)</div>
+                        <p>Built a supervised fraud classification engine (XGBoost, Random Forest) on AWS SageMaker scoring 12K+ claims/month, reducing the false positive rate to 20% and saving £30K+ quarterly. Configured MLflow drift monitoring and automated GitHub Actions CI/CD.</p>
+                    </div>
+                </div>
+
+                <div class="xp reveal">
+                    <div class="xp-when">2022</div>
+                    <div>
+                        <h4>CRR BIZ Solutions</h4>
+                        <div class="role">Data Scientist (Contract)</div>
+                        <p>Deployed a transactions fraud pipeline processing 3K+ transactions weekly, cutting case investigation time by 70% and preventing £22K+ monthly fraud losses using Hugging Face unsupervised transformers on AWS.</p>
+                    </div>
+                </div>
+
+                <div class="xp reveal">
+                    <div class="xp-when">Education</div>
+                    <div>
+                        <h4>Queen Mary University of London</h4>
+                        <div class="role">MSc in Artificial Intelligence (Computer Vision), Merit | 2023 - 2024</div>
+                        <p>Specialization in predictive modeling, neural networks, and computer vision architectures.</p>
+                        
+                        <h4 style="margin-top: 15px;">Mumbai University</h4>
+                        <div class="role">BSc in Computer Science (Data Science), 1st Class Honours | 2020 - 2023</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Contact / Close -->
+            <section class="close" id="contact">
+                <div class="boot-contact mono">$ ./contact --available</div>
+                <h2>Let's build something that <span class="g">ships.</span></h2>
+                <p>Open to Data Scientist, ML Engineer, and AI operations roles in the UK — and to consulting on Vertex AI, Azure ML, and agentic RAG architectures.</p>
+                <div class="btns">
+                    <a class="btn p" data-mag href="mailto:adityaiyer30@gmail.com">Get in touch</a>
+                    <a class="btn g" data-mag href="https://www.linkedin.com/in/aditya-iyer-3447711aa" target="_blank" rel="noopener">LinkedIn</a>
+                    <a class="btn g" data-mag href="https://github.com/Adityaiyer3004" target="_blank" rel="noopener">GitHub</a>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer>
+                <span>aditya.iyer() | Data Scientist</span>
+                <span>London · 2026 · built from scratch</span>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- CDNs and External Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
